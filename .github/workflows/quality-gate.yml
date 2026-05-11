@@ -1,0 +1,94 @@
+name: Quality Gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  quality:
+    name: Run quality ratchet
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Audit (block on critical CVEs)
+        run: npm audit --audit-level=critical
+
+      - name: Audit (warn on high CVEs)
+        run: npm audit --audit-level=high
+        continue-on-error: true
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Format check
+        run: npm run format:check
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test with coverage
+        run: npm run test:coverage
+
+      - name: Duplication
+        run: npm run duplication
+
+      - name: Complexity
+        run: npm run complexity
+
+      - name: Coupling
+        run: npm run coupling
+
+      - name: Collect metrics
+        run: npm run quality:collect
+
+      - name: Quality gate (ratchet)
+        id: gate
+        run: npm run quality:check
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-reports
+          path: |
+            reports/
+            coverage/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Comment on PR if gate failed
+        if: failure() && github.event_name == 'pull_request' && steps.gate.outcome == 'failure'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const path = 'reports/quality-gate-report.md';
+            if (!fs.existsSync(path)) {
+              core.warning('quality-gate-report.md not found, skipping comment');
+              return;
+            }
+            const body = fs.readFileSync(path, 'utf8');
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: body,
+            });

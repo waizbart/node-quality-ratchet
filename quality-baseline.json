@@ -1,0 +1,32 @@
+{
+  "_meta": {
+    "lastUpdated": "2026-05-11T00:40:07.044Z",
+    "rule": "baseline frozen — only update via explicit refactor PR with senior review"
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "coverage": {
+    "lines": 100,
+    "branches": 95.65,
+    "functions": 100,
+    "statements": 100
+  },
+  "duplication": {
+    "percentage": 0,
+    "duplicatedLines": 0
+  },
+  "complexity": {
+    "complexityViolations": 0,
+    "maxLinesPerFunctionViolations": 0,
+    "maxDepthViolations": 0
+  },
+  "coupling": {
+    "highCouplingViolations": 0
+  },
+  "fileSize": {
+    "filesOverLimit": 0,
+    "limit": 300
+  }
+}

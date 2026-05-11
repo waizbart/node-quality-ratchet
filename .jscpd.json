@@ -1,0 +1,18 @@
+{
+  "threshold": 5,
+  "minTokens": 50,
+  "minLines": 5,
+  "reporters": ["json", "console"],
+  "output": "reports",
+  "absolute": true,
+  "gitignore": true,
+  "ignore": [
+    "**/*.test.ts",
+    "**/dist/**",
+    "**/coverage/**",
+    "**/reports/**",
+    "**/node_modules/**",
+    "**/.stryker-tmp/**"
+  ],
+  "format": ["typescript"]
+}
