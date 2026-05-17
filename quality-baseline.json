@@ -1,7 +1,7 @@
 {
   "_meta": {
     "lastUpdated": "2026-05-11T00:40:07.044Z",
-    "rule": "baseline frozen — only update via explicit refactor PR with senior review"
+    "rule": "baseline frozen, only update via explicit refactor PR with review"
   },
   "lint": {
     "errors": 0,

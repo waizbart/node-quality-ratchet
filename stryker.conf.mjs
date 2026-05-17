@@ -21,4 +21,9 @@ export default {
   cleanTempDir: true,
   timeoutMS: 60000,
   concurrency: 2,
+  plugins: [
+    '@stryker-mutator/jest-runner',
+    '@stryker-mutator/typescript-checker',
+    '@stryker-mutator/vitest-runner',
+  ],
 };
